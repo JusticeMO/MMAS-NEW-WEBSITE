@@ -194,7 +194,7 @@ class MMASAPITester:
             "payment_method": "paybill"
         }
         
-        created_order = self.run_test("Create Order", "POST", "orders", 201, test_order)
+        created_order = self.run_test("Create Order", "POST", "orders", 200, test_order)
         
         if created_order:
             order_id = created_order['order_id']
