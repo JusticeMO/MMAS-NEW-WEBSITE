@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Home, Package, ShoppingBag, BarChart3, LogOut } from 'lucide-react';
+import { Home, Package, ShoppingBag, BarChart3, LogOut, FolderOpen } from 'lucide-react';
 
 const AdminSidebar = ({ activePage }) => {
   const navigate = useNavigate();
