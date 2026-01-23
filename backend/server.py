@@ -156,6 +156,23 @@ class DashboardStats(BaseModel):
     total_revenue: float
     recent_orders: List[Order]
 
+class HomepageSettings(BaseModel):
+    settings_id: str = "homepage_main"
+    hero_title: str
+    hero_subtitle: str
+    hero_image: str
+    hero_button_text: str
+    promotional_banner_enabled: bool = False
+    promotional_banner_text: str = ""
+    promotional_banner_image: str = ""
+    feature_1_title: str = "Premium Quality"
+    feature_1_text: str = "Only the finest materials and craftsmanship in every product"
+    feature_2_title: str = "Warranty Protected"
+    feature_2_text: str = "Comprehensive warranty coverage on all products"
+    feature_3_title: str = "Expert Support"
+    feature_3_text: str = "Dedicated customer service for all your security needs"
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
 # ============ AUTH UTILITIES ============
 
 def hash_password(password: str) -> str:
