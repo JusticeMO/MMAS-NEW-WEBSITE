@@ -36,12 +36,25 @@ const AdminProducts = () => {
       return;
     }
     fetchProducts();
+    fetchCategories();
 
     if (searchParams.get('action') === 'add') {
       setShowModal(true);
       setSearchParams({});
     }
   }, [navigate, searchParams, setSearchParams]);
+
+  const fetchCategories = async () => {
+    const token = localStorage.getItem('admin_token');
+    try {
+      const response = await axios.get(`${API}/categories`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      setCategories(response.data);
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+    }
+  };
 
   const fetchProducts = async () => {
     const token = localStorage.getItem('admin_token');
