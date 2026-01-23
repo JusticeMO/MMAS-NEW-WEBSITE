@@ -12,15 +12,26 @@ const API = `${BACKEND_URL}/api`;
 const Shop = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState(['All', 'Smart Locks', 'Padlocks', 'Deadbolts', 'Door Handles']);
+  const [categories, setCategories] = useState(['All']);
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'All');
   const [loading, setLoading] = useState(true);
   const [cartCount, setCartCount] = useState(0);
 
   useEffect(() => {
+    fetchCategories();
     fetchProducts();
     updateCartCount();
   }, [selectedCategory]);
+
+  const fetchCategories = async () => {
+    try {
+      const response = await axios.get(`${API}/categories`);
+      const categoryNames = response.data.map(cat => cat.name);
+      setCategories(['All', ...categoryNames]);
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+    }
+  };
 
   const updateCartCount = () => {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
