@@ -362,10 +362,9 @@ const AdminProducts = () => {
                     data-testid="category-input"
                   >
                     <option value="">Select Category</option>
-                    <option value="Smart Locks">Smart Locks</option>
-                    <option value="Padlocks">Padlocks</option>
-                    <option value="Deadbolts">Deadbolts</option>
-                    <option value="Door Handles">Door Handles</option>
+                    {categories.map((cat) => (
+                      <option key={cat.category_id} value={cat.name}>{cat.name}</option>
+                    ))}
                   </select>
                 </div>
 
