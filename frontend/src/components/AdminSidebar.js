@@ -13,7 +13,7 @@ const AdminSidebar = ({ activePage }) => {
   const menuItems = [
     { name: 'Dashboard', icon: Home, path: '/admin/dashboard', key: 'dashboard' },
     { name: 'Products', icon: Package, path: '/admin/products', key: 'products' },
-    { name: 'Categories', icon: BarChart3, path: '/admin/categories', key: 'categories' },
+    { name: 'Categories', icon: FolderOpen, path: '/admin/categories', key: 'categories' },
     { name: 'Orders', icon: ShoppingBag, path: '/admin/orders', key: 'orders' },
     { name: 'Reports', icon: BarChart3, path: '/admin/reports', key: 'reports' }
   ];
