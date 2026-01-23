@@ -350,6 +350,26 @@ async def create_category(category: Category, admin: dict = Depends(get_current_
     await db.categories.insert_one(doc)
     return category
 
+@api_router.put("/categories/{category_id}", response_model=Category)
+async def update_category(category_id: str, category_data: Category, admin: dict = Depends(get_current_admin)):
+    existing = await db.categories.find_one({"category_id": category_id}, {"_id": 0})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Category not found")
+    
+    doc = category_data.model_dump()
+    await db.categories.update_one(
+        {"category_id": category_id},
+        {"$set": doc}
+    )
+    return category_data
+
+@api_router.delete("/categories/{category_id}")
+async def delete_category(category_id: str, admin: dict = Depends(get_current_admin)):
+    result = await db.categories.delete_one({"category_id": category_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Category not found")
+    return {"message": "Category deleted successfully"}
+
 # ============ ORDER ROUTES ============
 
 @api_router.post("/orders", response_model=Order)
