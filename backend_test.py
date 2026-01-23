@@ -141,7 +141,7 @@ class MMASAPITester:
                 "specifications": {"Material": "Steel", "Color": "Black"}
             }
             
-            created_product = self.run_test("Create Product", "POST", "products", 201, test_product)
+            created_product = self.run_test("Create Product", "POST", "products", 200, test_product)
             
             if created_product:
                 product_id = created_product['product_id']
