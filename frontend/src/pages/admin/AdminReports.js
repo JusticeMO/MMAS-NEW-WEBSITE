@@ -59,9 +59,16 @@ const AdminReports = () => {
       new Date(order.created_at).toLocaleDateString()
     ]);
 
-    let csv = headers.join(',') + '\n';
+    // Quote every cell (names can contain commas or quotes) and neutralise
+    // values that a spreadsheet would run as a formula (=, +, -, @).
+    const toCell = (value) => {
+      let text = String(value ?? '');
+      if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+    let csv = headers.map(toCell).join(',') + '\n';
     rows.forEach(row => {
-      csv += row.join(',') + '\n';
+      csv += row.map(toCell).join(',') + '\n';
     });
 
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -70,6 +77,7 @@ const AdminReports = () => {
     a.href = url;
     a.download = `sales-report-${period}-${Date.now()}.csv`;
     a.click();
+    window.URL.revokeObjectURL(url);
     toast.success('Report exported successfully!');
   };
 

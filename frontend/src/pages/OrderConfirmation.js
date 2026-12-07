@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import axios from 'axios';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -11,17 +11,20 @@ const API = `${BACKEND_URL}/api`;
 
 const OrderConfirmation = () => {
   const { orderId } = useParams();
-  const [order, setOrder] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const location = useLocation();
+  const placedOrder = location.state?.order?.order_id === orderId ? location.state.order : null;
+  const [order, setOrder] = useState(placedOrder);
+  const [loading, setLoading] = useState(!placedOrder);
   const [cartCount] = useState(0);
 
   useEffect(() => {
+    if (placedOrder) return;
     fetchOrder();
   }, [orderId]);
 
   const fetchOrder = async () => {
     try {
-      const response = await axios.get(`${API}/orders/track/${orderId}`);
+      const response = await axios.get(`${API}/orders/track/${encodeURIComponent(orderId)}`);
       setOrder(response.data);
     } catch (error) {
       console.error('Error fetching order:', error);

@@ -1,6 +1,5 @@
 import asyncio
 import sys
-sys.path.insert(0, '/app/backend')
 
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
@@ -10,7 +9,7 @@ import bcrypt
 import uuid
 from datetime import datetime, timezone
 
-ROOT_DIR = Path('/app/backend')
+ROOT_DIR = Path(__file__).resolve().parent.parent / 'backend'
 load_dotenv(ROOT_DIR / '.env')
 
 mongo_url = os.environ['MONGO_URL']
@@ -23,18 +22,23 @@ def hash_password(password: str) -> str:
 async def init_database():
     print("Initializing MMAS International Database...")
     
-    # Create default admin
-    existing_admin = await db.admins.find_one({"email": "admin@mmas.com"})
+    # Create the first admin from ADMIN_EMAIL / ADMIN_PASSWORD (no default
+    # password: a well-known one would let anyone into the admin portal).
+    admin_email = os.environ.get('ADMIN_EMAIL', '').strip()
+    admin_password = os.environ.get('ADMIN_PASSWORD', '')
+    if not admin_email or len(admin_password) < 12:
+        sys.exit("Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters) before running this script.")
+    existing_admin = await db.admins.find_one({"email": admin_email})
     if not existing_admin:
         admin = {
             "admin_id": str(uuid.uuid4()),
-            "email": "admin@mmas.com",
-            "password_hash": hash_password("admin123"),
+            "email": admin_email,
+            "password_hash": hash_password(admin_password),
             "role": "admin",
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         await db.admins.insert_one(admin)
-        print("✓ Created default admin: admin@mmas.com / admin123")
+        print(f"✓ Created admin: {admin_email}")
     else:
         print("✓ Admin already exists")
     
@@ -222,10 +226,7 @@ async def init_database():
         print("✓ Products already exist")
     
     print("\n✓ Database initialization complete!")
-    print("\nAdmin Credentials:")
-    print("  Email: admin@mmas.com")
-    print("  Password: admin123")
-    print("\nYou can now log in to the admin portal.")
+    print(f"\nYou can now log in to the admin portal as {admin_email}.")
     
     client.close()
 

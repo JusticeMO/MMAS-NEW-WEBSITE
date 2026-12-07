@@ -54,8 +54,15 @@ const ProductDetail = () => {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     const existingItem = cart.find(item => item.product_id === product.product_id);
 
+    if (existingItem && existingItem.quantity + quantity > product.stock) {
+      toast.error(`Only ${product.stock} items available. You already have ${existingItem.quantity} in your cart.`);
+      return;
+    }
+
     if (existingItem) {
       existingItem.quantity += quantity;
+      existingItem.price = product.price;
+      existingItem.stock = product.stock;
     } else {
       cart.push({
         product_id: product.product_id,

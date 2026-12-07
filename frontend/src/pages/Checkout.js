@@ -52,13 +52,11 @@ const Checkout = () => {
     try {
       const orderData = {
         customer_info: formData,
+        // Prices and the total are worked out by the server from current product data.
         items: cart.map(item => ({
           product_id: item.product_id,
-          product_name: item.name,
-          quantity: item.quantity,
-          price: item.price
+          quantity: item.quantity
         })),
-        total: getTotal(),
         payment_method: 'paybill'
       };
 
@@ -67,7 +65,8 @@ const Checkout = () => {
       localStorage.removeItem('cart');
       toast.success('Order placed successfully!');
       
-      navigate(`/order-confirmation/${response.data.order_id}`);
+      // Pass the full order along: the public tracking endpoint only returns masked customer details.
+      navigate(`/order-confirmation/${response.data.order_id}`, { state: { order: response.data } });
     } catch (error) {
       console.error('Error placing order:', error);
       if (error.response?.data?.detail) {
