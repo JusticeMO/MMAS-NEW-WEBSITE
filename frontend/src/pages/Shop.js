@@ -41,10 +41,8 @@ const Shop = () => {
   const fetchProducts = async () => {
     setLoading(true);
     try {
-      const url = selectedCategory === 'All' 
-        ? `${API}/products` 
-        : `${API}/products?category=${selectedCategory}`;
-      const response = await axios.get(url);
+      const params = selectedCategory === 'All' ? {} : { category: selectedCategory };
+      const response = await axios.get(`${API}/products`, { params });
       setProducts(response.data);
     } catch (error) {
       console.error('Error fetching products:', error);

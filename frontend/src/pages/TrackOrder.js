@@ -30,7 +30,7 @@ const TrackOrder = () => {
     setSearched(true);
 
     try {
-      const response = await axios.get(`${API}/orders/track/${orderId.trim()}`);
+      const response = await axios.get(`${API}/orders/track/${encodeURIComponent(orderId.trim())}`);
       setOrder(response.data);
     } catch (error) {
       console.error('Error tracking order:', error);

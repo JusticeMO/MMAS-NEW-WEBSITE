@@ -1,10 +1,11 @@
+import os
 import requests
 import sys
 import json
 from datetime import datetime
 
 class MMASAPITester:
-    def __init__(self, base_url="https://securedoor-2.preview.emergentagent.com"):
+    def __init__(self, base_url=os.environ.get("MMAS_API_BASE_URL", "http://localhost:8001")):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.admin_token = None
@@ -83,8 +84,8 @@ class MMASAPITester:
         
         # Test admin login
         login_data = {
-            "email": "admin@mmas.com",
-            "password": "admin123"
+            "email": os.environ["ADMIN_EMAIL"],
+            "password": os.environ["ADMIN_PASSWORD"]
         }
         
         result = self.run_test("Admin Login", "POST", "admin/login", 200, login_data)

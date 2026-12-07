@@ -31,8 +31,16 @@ A professional, scalable e-commerce platform for MMAS INTERNATIONAL LIMITED - sp
 
 ### Admin Access
 - **URL**: `/admin/login`
-- **Email**: `admin@mmas.com`
-- **Password**: `admin123`
+- There is no default admin account. Create the first one with:
+  `ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='<12+ chars>' python scripts/init_db.py`
+- Further admins can only be created by a logged-in admin (`POST /api/admin/create`).
+- If the old `admin@mmas.com` / `admin123` account exists in any database, delete it or change its password.
+
+### Required backend environment
+- `MONGO_URL`, `DB_NAME`
+- `JWT_SECRET`: random, at least 32 characters. The server refuses to start without it.
+- `CORS_ORIGINS`: the frontend origin(s), comma-separated.
+- Optional: `RESEND_API_KEY`, `SENDER_EMAIL`, `PAYBILL_NUMBER`, `ACCESS_TOKEN_TTL_HOURS` (default 12).
 
 ### Payment Information
 **M-Pesa Paybill:**
