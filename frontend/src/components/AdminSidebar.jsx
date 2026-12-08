@@ -22,7 +22,7 @@ const AdminSidebar = ({ activePage }) => {
     <div className="bg-[#0A0A0A] text-white w-64 min-h-screen p-6 flex flex-col">
       <div className="mb-8">
         <img 
-          src="https://customer-assets.emergentagent.com/job_43274871-7289-485b-897a-481ec8cdbdc0/artifacts/tg5inmx9_MMAS%20LOGO%20WHITE.png"
+          src="/mmas-logo-white.png"
           alt="MMAS International"
           className="h-12 mb-2"
         />
