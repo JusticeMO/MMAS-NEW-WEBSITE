@@ -60,7 +60,7 @@ The platform comes pre-loaded with 6 sample products:
 
 ## 🔧 Technical Stack
 
-- **Frontend**: React 19, React Router, Tailwind CSS, Shadcn UI, Sonner (toasts)
+- **Frontend**: React 19, Vite, React Router, Tailwind CSS, Shadcn UI, Sonner (toasts)
 - **Backend**: FastAPI, Python 3.11
 - **Database**: MongoDB
 - **Authentication**: JWT (JSON Web Tokens)

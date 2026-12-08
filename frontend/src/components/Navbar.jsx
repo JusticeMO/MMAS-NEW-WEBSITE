@@ -18,7 +18,7 @@ const Navbar = ({ cartCount = 0 }) => {
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center space-x-3" data-testid="logo-link">
             <img 
-              src="https://customer-assets.emergentagent.com/job_43274871-7289-485b-897a-481ec8cdbdc0/artifacts/tg5inmx9_MMAS%20LOGO%20WHITE.png" 
+              src="/mmas-logo-white.png"
               alt="MMAS International" 
               className="h-12"
             />

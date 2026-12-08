@@ -4,7 +4,7 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { Lock, Mail } from 'lucide-react';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = import.meta.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const AdminLogin = () => {
@@ -38,7 +38,7 @@ const AdminLogin = () => {
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
           <img 
-            src="https://customer-assets.emergentagent.com/job_43274871-7289-485b-897a-481ec8cdbdc0/artifacts/tg5inmx9_MMAS%20LOGO%20WHITE.png"
+            src="/mmas-logo-white.png"
             alt="MMAS International"
             className="h-16 mx-auto mb-6 bg-[#0A0A0A] p-3"
           />

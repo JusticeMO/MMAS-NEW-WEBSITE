@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { Search, CheckCircle, Clock, Truck, Package, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = import.meta.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const TrackOrder = () => {
@@ -13,7 +13,7 @@ const TrackOrder = () => {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
-  const [cartCount, setCartCount] = useState(() => {
+  const [cartCount] = useState(() => {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     return cart.reduce((sum, item) => sum + item.quantity, 0);
   });
